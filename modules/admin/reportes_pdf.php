@@ -310,6 +310,33 @@ require_once __DIR__ . '/../../includes/header.php';
 
 <div class="row g-3">
     
+    <!-- Reporte Académico: Informe Entrega 1 (Scrum, DevOps & Modelo de Datos) -->
+    <div class="col-12">
+        <div class="app-card border-primary border-2 bg-light">
+            <div class="app-card-body p-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="p-3 bg-white rounded shadow-sm text-danger fs-2 border">
+                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <h5 class="fw-bold mb-0 text-navy">Documento Oficial: Informe Técnico y Metodológico - Entrega 1</h5>
+                            <span class="badge bg-primary">Entrega 1 (10 Nov 2026)</span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Documento formal completo: Metodología Scrum (fases y roles), 9 Historias de Usuario con formato BDD/Gherkin, Stack tecnológico (PHP 8.2, MySQL, Leaflet), Modelo de Base de Datos 3FN y MER, Herramientas DevOps (GitFlow, Docker, GitHub Actions CI, Jira) y Matriz de Pruebas.
+                        </p>
+                    </div>
+                </div>
+                <div class="text-md-end flex-shrink-0">
+                    <a href="<?= url('docs/INFORME_ENTREGA_1_SIRCE_CALI.pdf') ?>" target="_blank" class="btn btn-danger fw-semibold px-4 py-2 shadow-sm">
+                        <i class="bi bi-download me-1"></i> Descargar Informe Entrega 1 (PDF)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <!-- Reporte 1: Informe Gerencial de Cumplimiento -->
     <div class="col-md-6 col-lg-4">
         <div class="app-card h-100 d-flex flex-column">

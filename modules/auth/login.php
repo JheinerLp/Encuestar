@@ -83,7 +83,7 @@ require_once __DIR__ . '/../../includes/header.php';
         </div>
 
         <!-- Panel de Accesos Rápidos para Sustentación / Evaluación de los 5 Roles -->
-        <div class="card border border-light-subtle shadow-sm bg-white">
+        <div class="card border border-light-subtle shadow-sm bg-white mb-3">
             <div class="card-header bg-light py-2 px-3 border-bottom d-flex align-items-center justify-content-between">
                 <span class="fw-bold small text-dark">
                     <i class="bi bi-people-fill text-primary me-1"></i> Perfiles Requeridos (Acceso Rápido para Sustentación)
@@ -141,6 +141,22 @@ require_once __DIR__ . '/../../includes/header.php';
                         </a>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- Descarga Directa del Informe Oficial de Entrega 1 en PDF -->
+        <div class="card border-primary-subtle shadow-sm bg-primary-subtle text-dark">
+            <div class="card-body p-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-file-earmark-pdf-fill text-danger fs-2"></i>
+                    <div>
+                        <div class="fw-bold text-navy" style="font-size: 0.95rem;">Informe Técnico y Metodológico (Entrega 1)</div>
+                        <div class="small text-muted">Scrum, Historias de Usuario, MER 3FN, DevOps (Git, Docker, CI, Jira) & Pruebas</div>
+                    </div>
+                </div>
+                <a href="<?= url('docs/INFORME_ENTREGA_1_SIRCE_CALI.pdf') ?>" target="_blank" class="btn btn-danger btn-sm px-3 py-2 fw-semibold shadow-sm">
+                    <i class="bi bi-download me-1"></i> Descargar Informe (PDF)
+                </a>
             </div>
         </div>
 
