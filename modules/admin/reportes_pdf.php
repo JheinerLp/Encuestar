@@ -336,6 +336,33 @@ require_once __DIR__ . '/../../includes/header.php';
             </div>
         </div>
     </div>
+
+    <!-- Reporte Académico: Informe Entrega 2 (Final - Scrum Sprint 2, DevOps IC/EC/DC & Pruebas) -->
+    <div class="col-12">
+        <div class="app-card border-success border-2 bg-light">
+            <div class="app-card-body p-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="p-3 bg-white rounded shadow-sm text-success fs-2 border">
+                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <h5 class="fw-bold mb-0 text-navy">Documento Oficial: Informe Técnico y Metodológico - Entrega 2 (Final)</h5>
+                            <span class="badge bg-success">Entrega 2 (1 Dic 2026)</span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Cierre integral del proyecto: Sprint 2 Scrum, Historias de Usuario HU-05 a HU-09, Modelo Relacional 3FN de 8 tablas, Pipeline DevOps (Git, GitHub Actions, Docker, Jira), Bitácoras y Matriz de Pruebas CP-07 a CP-14.
+                        </p>
+                    </div>
+                </div>
+                <div class="text-md-end flex-shrink-0">
+                    <a href="<?= url('docs/INFORME_ENTREGA_2_SIRCE_CALI.pdf') ?>" target="_blank" class="btn btn-success fw-semibold px-4 py-2 shadow-sm">
+                        <i class="bi bi-download me-1"></i> Descargar Informe Entrega 2 (PDF)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
     
     <!-- Reporte 1: Informe Gerencial de Cumplimiento -->
     <div class="col-md-6 col-lg-4">

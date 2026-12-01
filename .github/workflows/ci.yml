@@ -43,7 +43,7 @@ jobs:
 
       - name: Ejecutar Pruebas de Integración y Conexión
         run: |
-          php -r "require 'config/database.php'; \$pdo = getDBConnection(); echo 'Conexion a BD exitosa. Tablas: ' . count(\$pdo->query('SHOW TABLES')->fetchAll());"
+          php tests/test_integracion.php
 
   docker-build:
     name: Empaquetamiento y Contenedor Docker
