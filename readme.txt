@@ -21,7 +21,6 @@ UNIVERSIDAD DEL VALLE
    - Enrutador
    - Encuestador
    - Calidad
-   (Incluye barra de acceso rápido con 1-click para sustentación y evaluación).
 
 2. Módulo de Ventanilla para atención y radicación presencial:
    - Captura y almacena: nombres, apellidos, barrio, comuna, número de celular
@@ -80,11 +79,11 @@ UNIVERSIDAD DEL VALLE
      comunas de Cali y carga en los 8 puntos estáticos.
    - Tabla de alertas tempranas para solicitudes que superan los 10 días.
 
-3. CREDENCIALES DE ACCESO DE PRUEBA (PARA LOS 5 PERFILES)
+3. CREDENCIALES DE ACCESO AL SISTEMA (LOS 5 PERFILES)
 --------------------------------------------------------------------------------
-Todos los usuarios se encuentran preconfigurados en la base de datos con contraseñas
-seguras encriptadas con BCRYPT. Puede usar el formulario de login o el botón de
-acceso rápido disponible en la pantalla de inicio de sesión:
+Los usuarios se encuentran registrados en la base de datos con contraseñas
+encriptadas mediante BCRYPT. Ingrese sus credenciales en el formulario de inicio
+de sesión:
 
 • ADMINISTRADOR:
   - Usuario: admin
@@ -122,8 +121,7 @@ acceso rápido disponible en la pantalla de inicio de sesión:
    mysql -u root < database/seed.sql
 4. Abrir el navegador web e ingresar a:
    http://localhost/Encuesta/
-5. Seleccione cualquiera de los 5 roles en el botón de acceso rápido para iniciar
-   el recorrido del flujo completo.
+5. Iniciar sesión con el usuario y contraseña correspondientes al perfil a evaluar.
 
 5. ARQUITECTURA TECNOLÓGICA Y ESTÁNDARES DE INGENIERÍA
 --------------------------------------------------------------------------------
@@ -169,7 +167,6 @@ UNIVERSIDAD DEL VALLE
    - Enrutador
    - Encuestador
    - Calidad
-   (Incluye barra de acceso rápido con 1-click para sustentación y evaluación).
 
 2. Módulo de Ventanilla para atención y radicación presencial:
    - Captura y almacena: nombres, apellidos, barrio, comuna, número de celular
@@ -228,11 +225,11 @@ UNIVERSIDAD DEL VALLE
      comunas de Cali y carga en los 8 puntos estáticos.
    - Tabla de alertas tempranas para solicitudes que superan los 10 días.
 
-3. CREDENCIALES DE ACCESO DE PRUEBA (PARA LOS 5 PERFILES)
+3. CREDENCIALES DE ACCESO AL SISTEMA (LOS 5 PERFILES)
 --------------------------------------------------------------------------------
-Todos los usuarios se encuentran preconfigurados en la base de datos con contraseñas
-seguras encriptadas con BCRYPT. Puede usar el formulario de login o el botón de
-acceso rápido disponible en la pantalla de inicio de sesión:
+Los usuarios se encuentran registrados en la base de datos con contraseñas
+encriptadas mediante BCRYPT. Ingrese sus credenciales en el formulario de inicio
+de sesión:
 
 • ADMINISTRADOR:
   - Usuario: admin
@@ -270,8 +267,7 @@ acceso rápido disponible en la pantalla de inicio de sesión:
    mysql -u root < database/seed.sql
 4. Abrir el navegador web e ingresar a:
    http://localhost/Encuesta/
-5. Seleccione cualquiera de los 5 roles en el botón de acceso rápido para iniciar
-   el recorrido del flujo completo.
+5. Iniciar sesión con el usuario y contraseña correspondientes al perfil a evaluar.
 
 5. ARQUITECTURA TECNOLÓGICA Y ESTÁNDARES DE INGENIERÍA
 --------------------------------------------------------------------------------

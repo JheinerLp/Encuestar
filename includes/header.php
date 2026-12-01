@@ -146,7 +146,7 @@ $currentScript = basename($_SERVER['PHP_SELF']);
                         <?php endif; ?>
                     </ul>
 
-                    <!-- Panel de Usuario / Selector Rápido de Rol para Sustentación -->
+                    <!-- Panel de Usuario Conectado -->
                     <div class="d-flex align-items-center gap-2">
                         <div class="dropdown">
                             <button class="btn btn-sm btn-outline-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
@@ -164,13 +164,6 @@ $currentScript = basename($_SERVER['PHP_SELF']);
                                         <span class="badge bg-light text-dark border mt-1">Sede: <?= e($currentUser['punto_nombre'] ?? 'Oficina Central') ?></span>
                                     </span>
                                 </li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><h6 class="dropdown-header text-primary"><i class="bi bi-arrow-repeat me-1"></i>Cambio Rápido para Sustentación</h6></li>
-                                <li><a class="dropdown-item small" href="<?= url('modules/auth/switch_role.php?demo_user=admin') ?>"><i class="bi bi-shield-lock me-1"></i> Ver como Administrador</a></li>
-                                <li><a class="dropdown-item small" href="<?= url('modules/auth/switch_role.php?demo_user=ventanilla1') ?>"><i class="bi bi-person-workspace me-1"></i> Ver como Ventanilla</a></li>
-                                <li><a class="dropdown-item small" href="<?= url('modules/auth/switch_role.php?demo_user=enrutador1') ?>"><i class="bi bi-compass me-1"></i> Ver como Enrutador</a></li>
-                                <li><a class="dropdown-item small" href="<?= url('modules/auth/switch_role.php?demo_user=encuestador1') ?>"><i class="bi bi-tablet me-1"></i> Ver como Encuestador</a></li>
-                                <li><a class="dropdown-item small" href="<?= url('modules/auth/switch_role.php?demo_user=calidad1') ?>"><i class="bi bi-patch-check me-1"></i> Ver como Calidad</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <a class="dropdown-item text-danger small" href="<?= url('modules/auth/logout.php') ?>">
