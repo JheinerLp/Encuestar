@@ -49,7 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $datos['zona_tipo']           = trim($_POST['zona_tipo'] ?? 'urbana');
     $datos['comuna']              = !empty($_POST['comuna']) ? (int)$_POST['comuna'] : null;
     $datos['corregimiento']       = trim($_POST['corregimiento'] ?? '');
-    $datos['barrio']              = trim($_POST['barrio'] ?? '');
+    $datos['barrio']              = $datos['zona_tipo'] === 'rural'
+        ? trim($_POST['barrio_rural'] ?? '')
+        : trim($_POST['barrio'] ?? '');
     $datos['direccion']           = trim($_POST['direccion'] ?? '');
     $datos['punto_atencion_id']   = (int)($_POST['punto_atencion_id'] ?? 8);
     $datos['latitud']             = (float)($_POST['latitud'] ?? 0);
@@ -64,11 +66,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($datos['apellidos'])) {
         $errores[] = 'El campo Apellidos es obligatorio.';
     }
-    if (empty($datos['documento_identidad'])) {
-        $errores[] = 'El número de documento de identidad es obligatorio.';
+    if (empty($datos['documento_identidad']) || !preg_match('/^[A-Za-z0-9]{5,15}$/', $datos['documento_identidad'])) {
+        $errores[] = 'El número de documento de identidad es obligatorio (5 a 15 caracteres válidos).';
     }
-    if (empty($datos['celular']) || strlen($datos['celular']) < 7) {
-        $errores[] = 'Ingrese un número de celular de contacto válido (mínimo 7 a 10 dígitos).';
+    if (empty($datos['celular']) || !preg_match('/^3[0-9]{9}$/', $datos['celular'])) {
+        $errores[] = 'El número de celular debe tener exactamente 10 dígitos numéricos e iniciar por 3 (Ej: 3157891234).';
+    }
+    if (!empty($datos['telefono_secundario']) && !preg_match('/^[0-9]{7,10}$/', $datos['telefono_secundario'])) {
+        $errores[] = 'El teléfono secundario debe contener entre 7 y 10 dígitos numéricos.';
     }
     if (empty($datos['direccion'])) {
         $errores[] = 'La dirección domiciliaria es obligatoria.';
@@ -253,19 +258,19 @@ require_once __DIR__ . '/../../includes/header.php';
                         </div>
                         <div class="col-md-8">
                             <label class="form-label">Número de Documento <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control form-control-sm" name="documento_identidad" value="<?= e($datos['documento_identidad']) ?>" placeholder="Ej: 1144123456" required>
+                            <input type="text" class="form-control form-control-sm" name="documento_identidad" value="<?= e($datos['documento_identidad']) ?>" maxlength="15" minlength="5" pattern="[A-Za-z0-9]{5,15}" placeholder="Ej: 1144123456" required>
                         </div>
                     </div>
 
                     <div class="row g-2 mb-3">
                         <div class="col-md-6">
                             <label class="form-label">Número de Celular <span class="text-danger">*</span></label>
-                            <input type="tel" class="form-control form-control-sm" name="celular" value="<?= e($datos['celular']) ?>" placeholder="Ej: 3157891234" required>
-                            <span class="form-text">Indispensable para llamada de confirmación previa del encuestador.</span>
+                            <input type="tel" class="form-control form-control-sm" name="celular" value="<?= e($datos['celular']) ?>" maxlength="10" minlength="10" pattern="3[0-9]{9}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" title="Debe contener exactamente 10 dígitos numéricos iniciando en 3" placeholder="Ej: 3157891234" required>
+                            <span class="form-text">Exactamente 10 dígitos (Ej: 3157891234) para llamada previa.</span>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Teléfono Fijo / Secundario</label>
-                            <input type="tel" class="form-control form-control-sm" name="telefono_secundario" value="<?= e($datos['telefono_secundario']) ?>" placeholder="Ej: (602) 555-1234">
+                            <input type="tel" class="form-control form-control-sm" name="telefono_secundario" value="<?= e($datos['telefono_secundario']) ?>" maxlength="10" pattern="[0-9]{7,10}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" placeholder="Ej: 6025551234">
                         </div>
                     </div>
 

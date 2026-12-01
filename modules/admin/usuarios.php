@@ -31,6 +31,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['
     if (empty($cedula) || empty($nombre) || empty($username) || empty($password) || empty($email) || empty($rol)) {
         $errores[] = 'Todos los campos marcados con asterisco (*) son obligatorios.';
     }
+    if (!empty($cedula) && !preg_match('/^[0-9]{6,12}$/', $cedula)) {
+        $errores[] = 'La cédula debe contener entre 6 y 12 dígitos numéricos.';
+    }
+    if (!empty($telefono) && !preg_match('/^3[0-9]{9}$/', $telefono)) {
+        $errores[] = 'El celular debe contener exactamente 10 dígitos numéricos e iniciar en 3 (Ej: 3181234567).';
+    }
     if (!array_key_exists($rol, ROLES_PERMITIDOS)) {
         $errores[] = 'El perfil seleccionado no es válido en el sistema SIRCE.';
     }
@@ -202,7 +208,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <div class="row g-2 mb-3">
                         <div class="col-sm-6">
                             <label class="form-label small">Cédula de Ciudadanía <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control form-control-sm" name="cedula" placeholder="Ej: 1144987654" required>
+                            <input type="text" class="form-control form-control-sm" name="cedula" maxlength="12" minlength="6" pattern="[0-9]{6,12}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12)" placeholder="Ej: 1144987654" required>
                         </div>
                         <div class="col-sm-6">
                             <label class="form-label small">Nombre Completo <span class="text-danger">*</span></label>
@@ -227,8 +233,8 @@ require_once __DIR__ . '/../../includes/header.php';
                             <input type="email" class="form-control form-control-sm" name="email" placeholder="ejemplo@encuestascali.gov.co" required>
                         </div>
                         <div class="col-sm-6">
-                            <label class="form-label small">Celular / Teléfono</label>
-                            <input type="tel" class="form-control form-control-sm" name="telefono" placeholder="Ej: 3181234567">
+                            <label class="form-label small">Celular / Teléfono (10 dígitos)</label>
+                            <input type="tel" class="form-control form-control-sm" name="telefono" maxlength="10" minlength="10" pattern="3[0-9]{9}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" placeholder="Ej: 3181234567">
                         </div>
                     </div>
 
